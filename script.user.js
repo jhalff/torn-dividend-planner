@@ -13,7 +13,7 @@
 // @grant        none
 // ==/UserScript==
 
-(function(){var e={THS:{benefit:`1x Box of Medical Supplies`,shares:15e4,payoutCycle:7,incrementShares:3e5},WSU:{benefit:`10% education course time reduction`,shares:1e6,payoutCycle:7,incrementShares:null},TCT:{benefit:`$1,000,000`,shares:1e5,payoutCycle:31,incrementShares:2e5},IST:{benefit:`Free education courses`,shares:1e5,payoutCycle:7,incrementShares:null},TCI:{benefit:`10% bank interest bonus`,shares:15e5,payoutCycle:7,incrementShares:15e5},FHG:{benefit:`1x Feathery Hotel Coupon`,shares:2e6,payoutCycle:7,incrementShares:2e6},MCS:{benefit:`100 energy`,shares:35e4,payoutCycle:7,incrementShares:35e4},WLT:{benefit:`Private jet access`,shares:9e6,payoutCycle:7,incrementShares:9e6},SYM:{benefit:`1x Drug Pack`,shares:5e5,payoutCycle:7,incrementShares:5e5},EVL:{benefit:`1000 happiness`,shares:1e5,payoutCycle:7,incrementShares:1e5},SYS:{benefit:`An Advanced firewall`,shares:3e6,payoutCycle:7,incrementShares:3e6},PRN:{benefit:`1x Erotic DVD`,shares:1e6,payoutCycle:7,incrementShares:1e6},LSC:{benefit:`1x Lottery Voucher`,shares:5e5,payoutCycle:7,incrementShares:5e5},MUN:{benefit:`1x Six-Pack of Energy Drink`,shares:5e6,payoutCycle:7,incrementShares:5e6},TCP:{benefit:`A Company sales boost`,shares:1e6,payoutCycle:7,incrementShares:1e6},BAG:{benefit:`1x Ammunition Pack`,shares:3e6,payoutCycle:7,incrementShares:3e6},LAG:{benefit:`1x Lawyer's Business Card`,shares:75e4,payoutCycle:7,incrementShares:75e4},CBD:{benefit:`50 nerve`,shares:35e4,payoutCycle:7,incrementShares:345e3},ASS:{benefit:`1x Six-Pack of Alcohol`,shares:1e6,payoutCycle:7,incrementShares:1e6},ELT:{benefit:`10% home upgrade discount`,shares:5e6,payoutCycle:7,incrementShares:5e6},TCM:{benefit:`10% racing skill gain boost`,shares:1e6,payoutCycle:7,incrementShares:1e6},MSG:{benefit:`Free classified advertising`,shares:3e5,payoutCycle:7,incrementShares:3e5},EWM:{benefit:`1x Box of Grenades`,shares:1e6,payoutCycle:7,incrementShares:1e6},TGP:{benefit:`A Company advertising boost`,shares:25e5,payoutCycle:7,incrementShares:25e5},IIL:{benefit:`50% coding time reduction`,shares:1e6,payoutCycle:7,incrementShares:1e6},LOS:{benefit:`25% boost to mission credits and money earned`,shares:75e5,payoutCycle:7,incrementShares:75e5},PTS:{benefit:`100 points`,shares:1e7,payoutCycle:7,incrementShares:1e7},YAZ:{benefit:`Free banner advertising`,shares:1e6,payoutCycle:7,incrementShares:1e6},TSB:{benefit:`$50,000,000`,shares:3e6,payoutCycle:31,incrementShares:3e6},CNC:{benefit:`$80,000,000`,shares:75e5,payoutCycle:31,incrementShares:75e5},TCC:{benefit:`1x Clothing Cache`,shares:75e5,payoutCycle:31,incrementShares:75e5},GRN:{benefit:`$4,000,000`,shares:5e5,payoutCycle:31,incrementShares:5e5},HRG:{benefit:`1x Random Property`,shares:1e7,payoutCycle:31,incrementShares:1e7},TMI:{benefit:`$25,000,000`,shares:6e6,payoutCycle:31,incrementShares:6e6},IOU:{benefit:`$12,000,000`,shares:3e6,payoutCycle:31,incrementShares:3e6}},t={"Torn City Health Service":`THS`,"West Side University":`WSU`,"The Torn City Times":`TCT`,"International School TC":`IST`,"Torn City Investments":`TCI`,"Feathery Hotels Group":`FHG`,"Mc Smoogle Corp":`MCS`,"Wind Lines Travel":`WLT`,"Symbiotic Ltd.":`SYM`,"Evil Ducks Candy Corp":`EVL`,"Syscore MFG":`SYS`,"Performance Ribaldry":`PRN`,"Lucky Shot Casino":`LSC`,"Munster Beverage Corp.":`MUN`,"TC Media Productions":`TCP`,"Big Al's Gun Shop":`BAG`,"Legal Authorities Group":`LAG`,"Herbal Releaf Co.":`CBD`,"Alcoholics Synonymous":`ASS`,"Empty Lunchbox Traders":`ELT`,"Torn City Motors":`TCM`,"Messaging Inc.":`MSG`,"Eaglewood Mercenary":`EWM`,"Tell Group Plc.":`TGP`,"I Industries Ltd.":`IIL`,"Lo Squalo Waste":`LOS`,PointLess:`PTS`,Yazoo:`YAZ`,"Torn & Shanghai Banking":`TSB`,"Crude & Co":`CNC`,"Torn City Clothing":`TCC`,Grain:`GRN`,"Home Retail Group":`HRG`,"TC Music Industries":`TMI`,"Insured On Us":`IOU`},n=`#torn-dividend-manager {\r
+(function(){var e={THS:{benefit:`1x Box of Medical Supplies`,shares:15e4,payoutCycle:7,incrementShares:3e5},WSU:{benefit:`10% education course time reduction`,shares:1e6,payoutCycle:7,incrementShares:null},TCT:{benefit:`$1,000,000`,shares:1e5,payoutCycle:31,incrementShares:2e5},IST:{benefit:`Free education courses`,shares:1e5,payoutCycle:7,incrementShares:null},TCI:{benefit:`10% bank interest bonus`,shares:15e5,payoutCycle:7,incrementShares:15e5},FHG:{benefit:`1x Feathery Hotel Coupon`,shares:2e6,payoutCycle:7,incrementShares:2e6},MCS:{benefit:`100 energy`,shares:35e4,payoutCycle:7,incrementShares:35e4},WLT:{benefit:`Private jet access`,shares:9e6,payoutCycle:7,incrementShares:9e6},SYM:{benefit:`1x Drug Pack`,shares:5e5,payoutCycle:7,incrementShares:5e5},EVL:{benefit:`1000 happiness`,shares:1e5,payoutCycle:7,incrementShares:1e5},SYS:{benefit:`An Advanced firewall`,shares:3e6,payoutCycle:7,incrementShares:3e6},PRN:{benefit:`1x Erotic DVD`,shares:1e6,payoutCycle:7,incrementShares:1e6},LSC:{benefit:`1x Lottery Voucher`,shares:5e5,payoutCycle:7,incrementShares:5e5},MUN:{benefit:`1x Six-Pack of Energy Drink`,shares:5e6,payoutCycle:7,incrementShares:5e6},TCP:{benefit:`A Company sales boost`,shares:1e6,payoutCycle:7,incrementShares:1e6},BAG:{benefit:`1x Ammunition Pack`,shares:3e6,payoutCycle:7,incrementShares:3e6},LAG:{benefit:`1x Lawyer's Business Card`,shares:75e4,payoutCycle:7,incrementShares:75e4},CBD:{benefit:`50 nerve`,shares:35e4,payoutCycle:7,incrementShares:345e3},ASS:{benefit:`1x Six-Pack of Alcohol`,shares:1e6,payoutCycle:7,incrementShares:1e6},ELT:{benefit:`10% home upgrade discount`,shares:5e6,payoutCycle:7,incrementShares:5e6},TCM:{benefit:`10% racing skill gain boost`,shares:1e6,payoutCycle:7,incrementShares:1e6},MSG:{benefit:`Free classified advertising`,shares:3e5,payoutCycle:7,incrementShares:3e5},EWM:{benefit:`1x Box of Grenades`,shares:1e6,payoutCycle:7,incrementShares:1e6},TGP:{benefit:`A Company advertising boost`,shares:25e5,payoutCycle:7,incrementShares:25e5},IIL:{benefit:`50% coding time reduction`,shares:1e6,payoutCycle:7,incrementShares:1e6},LOS:{benefit:`25% boost to mission credits and money earned`,shares:75e5,payoutCycle:7,incrementShares:75e5},PTS:{benefit:`100 points`,shares:1e7,payoutCycle:7,incrementShares:1e7},YAZ:{benefit:`Free banner advertising`,shares:1e6,payoutCycle:7,incrementShares:1e6},TSB:{benefit:`$50,000,000`,shares:3e6,payoutCycle:31,incrementShares:3e6},CNC:{benefit:`$80,000,000`,shares:75e5,payoutCycle:31,incrementShares:75e5},TCC:{benefit:`1x Clothing Cache`,shares:75e5,payoutCycle:31,incrementShares:75e5},GRN:{benefit:`$4,000,000`,shares:5e5,payoutCycle:31,incrementShares:5e5},HRG:{benefit:`1x Random Property`,shares:1e7,payoutCycle:31,incrementShares:1e7},TMI:{benefit:`$25,000,000`,shares:6e6,payoutCycle:31,incrementShares:6e6},IOU:{benefit:`$12,000,000`,shares:3e6,payoutCycle:31,incrementShares:3e6}},t={"Torn City Health Service":`THS`,"West Side University":`WSU`,"The Torn City Times":`TCT`,"International School TC":`IST`,"Torn City Investments":`TCI`,"Feathery Hotels Group":`FHG`,"Mc Smoogle Corp":`MCS`,"Wind Lines Travel":`WLT`,"Symbiotic Ltd.":`SYM`,"Evil Ducks Candy Corp":`EVL`,"Syscore MFG":`SYS`,"Performance Ribaldry":`PRN`,"Lucky Shot Casino":`LSC`,"Munster Beverage Corp.":`MUN`,"TC Media Productions":`TCP`,"Big Al's Gun Shop":`BAG`,"Legal Authorities Group":`LAG`,"Herbal Releaf Co.":`CBD`,"Alcoholics Synonymous":`ASS`,"Empty Lunchbox Traders":`ELT`,"Torn City Motors":`TCM`,"Messaging Inc.":`MSG`,"Eaglewood Mercenary":`EWM`,"Tell Group Plc.":`TGP`,"I Industries Ltd.":`IIL`,"Lo Squalo Waste":`LOS`,PointLess:`PTS`,Yazoo:`YAZ`,"Torn & Shanghai Banking":`TSB`,"Crude & Co":`CNC`,"Torn City Clothing":`TCC`,Grain:`GRN`,"Home Retail Group":`HRG`,"TC Music Industries":`TMI`,"Insured On Us":`IOU`},n=`[data-name="nameTab"]`,r=class r{constructor({acronym:e,name:t,price:n,ownedShares:r,dividend:i}){this.acronym=e,this.name=t,this.price=n,this.ownedShares=r,this.benefit=i.benefit,this.benefitShares=i.shares,this.payoutCycle=i.payoutCycle}get ownedValue(){return this.price*this.ownedShares}get dividendCost(){return this.price*this.benefitShares}static getAvailableStocks(){let e=new Set;return document.querySelectorAll(n).forEach(t=>{let n=t.closest(`ul`);n&&e.add(n)}),[...e].map(e=>r.fromElement(e)).filter(Boolean)}static fromElement(n){let i=n.querySelector(`[data-name="nameTab"]`),a=n.querySelector(`[data-name="priceTab"]`),o=n.querySelector(`[data-name="ownedTab"]`);if(!i||!a||!o)return null;let s=i.textContent.trim().replace(/^\([A-Z]+\)\s*/,``).trim(),c=i.dataset.acronym||i.querySelector(`[data-acronym]`)?.dataset.acronym||t[s];if(!c)return null;let l=a.textContent.match(/[\d,]+(?:\.\d+)?/),u=r.parseNumber(l?.[0]??``),d=(o.getAttribute(`aria-label`)||``).match(/Owned:\s*([\d,]+)\s*shares/i),f=r.parseNumber(d?.[1]??``),p=e[c];return p?new r({element:n,acronym:c,name:s,price:u,ownedShares:f,dividend:p}):null}static parseNumber(e){if(typeof e!=`string`||!e.trim())return 0;let t=Number(e.replace(/[$,]/g,``).trim());return Number.isFinite(t)?t:0}},i=class{constructor(){this.selectedAcronyms=new Set,this.stocks=[]}get selectedStocks(){return this.stocks.filter(e=>this.selectedAcronyms.has(e.acronym))}get sortedStocks(){return[...this.stocks].sort((e,t)=>(e.dividendCost??1/0)-(t.dividendCost??1/0))}get totalValue(){return this.stocks.reduce((e,t)=>e+t.ownedValue,0)}get selectedCost(){return this.selectedStocks.reduce((e,t)=>e+t.dividendCost,0)}get availableBudget(){return this.totalValue-this.selectedCost}update(e){this.stocks=e}remove(e){return this.selectedAcronyms.delete(e.acronym)}isSelected(e){return this.selectedAcronyms.has(e.acronym)}canAfford(e){return Number.isFinite(e.dividendCost)&&e.dividendCost>0&&e.dividendCost<=this.availableBudget}select(e){if(this.isSelected(e))return!1;let t=this.stocks.find(t=>t.acronym===e.acronym);return!t||!this.canAfford(t)?!1:(this.selectedAcronyms.add(t.acronym),!0)}};function a(e,t=``,n){let r=document.createElement(e);return t&&(r.className=t),n!==void 0&&(r.textContent=n),r}function o(e,t,n,r){let i=a(t,n,r);return e.appendChild(i),i}function s(e,t){if(document.getElementById(e))return;let n=document.createElement(`style`);n.id=e,n.textContent=t,document.head.appendChild(n)}function c(e){return`$${Math.round(e).toLocaleString()}`}function l(e){return`${e.toLocaleString()} shares`}function u(e){return e?`Every ${e} days`:``}var d=`#torn-dividend-manager {\r
     margin-bottom: 10px;\r
     background: #242424;\r
     border-radius: 4px;\r
@@ -423,130 +423,43 @@
         max-height: none;\r
         overflow: visible;\r
     }\r
-}`;(function(){"use strict";let r=`[data-name="nameTab"]`,i=window.matchMedia(`(max-width: 800px)`).matches;if(new URL(window.location.href).searchParams.get(`sid`)!==`stocks`)return;let a=null,o=[];function s(e){return e&&parseFloat(e.replace(/[$,]/g,``).trim())||0}function c(n){let r=n.querySelector(`[data-name="nameTab"]`),i=n.querySelector(`[data-name="priceTab"]`),a=n.querySelector(`[data-name="ownedTab"]`);if(!r||!i||!a)return null;let o=r.textContent.trim().replace(/^\([A-Z]+\)\s*/,``).trim(),c=r.dataset.acronym||r.querySelector(`[data-acronym]`)?.dataset.acronym||t[o];if(!c)return null;let l=o,u=s(i.textContent.match(/\d+(?:\.\d+)/)?.[0]),d=s((a.getAttribute(`aria-label`)||``).match(/Owned:\s*([\d,]+)\s*shares/i)?.[1]),f=u*d,p=e[c];if(!p)return null;let m=p.benefit,h=p.shares,g=p.payoutCycle,_=p.incrementShares;return{element:n,acronym:c,name:l,price:u,ownedValue:f,ownedShares:d,benefit:m,benefitShares:h,dividendCost:u*h,payoutCycle:g,incrementShares:_,incrementCost:_?u*_:null}}function l(){let e=[];return document.querySelectorAll(r).forEach(t=>{let n=t.closest(`ul`);n&&(e.includes(n)||e.push(n))}),e.map(c).filter(Boolean)}function u(e){return e.reduce((e,t)=>e+t.ownedValue,0)}function d(){return o.reduce((e,t)=>e+t.dividendCost,0)}function f(e){return e-d()}function p(e){return o.some(t=>t.acronym===e.acronym)}function m(e,t){return e.dividendCost!==null&&e.dividendCost>0&&e.dividendCost<=t}function h(e){p(e)||m(e,f(u(l())))&&(o.push(e),x())}function g(e){o=o.filter(t=>t.acronym!==e.acronym),x()}function _(){let e=document.createElement(`div`);e.id=`torn-dividend-manager`,e.classList.add(`is-collapsed`),e.innerHTML=`
-            <div class="tsm-header">
-                <div class="tsm-header-title">
-                    <strong>Dividend Planner</strong>
-                    <span class="tsm-header-count"></span>
-                </div>
+}`,f=class{constructor({portfolio:e,onSelectStock:t,onRemoveStock:n}){this.portfolio=e,this.onSelectStock=t,this.onRemoveStock=n,this.element=null,this.ui=null}mount(){if(this.element)return!0;let e=a(`div`);e.id=`torn-dividend-manager`,e.classList.add(`is-collapsed`),e.innerHTML=`
+      <div class="tsm-header">
+        <div class="tsm-header-title">
+          <strong>Dividend Planner</strong>
+          <span class="tsm-header-count"></span>
+        </div>
+        <button type="button" class="tsm-toggle" aria-label="Expand stock manager" aria-expanded="false">
+          ▼
+        </button>
+      </div>
 
-                <button
-                    type="button"
-                    class="tsm-toggle"
-                    aria-label="Collapse stock manager"
-                    aria-expanded="true"
-                >
-                    ▼
-                </button>
+      <div class="tsm-content">
+        <div class="tsm-portfolio">
+          <div class="tsm-portfolio-value">
+            Total: <strong>$0</strong>
+          </div>
+          <div class="tsm-portfolio-remaining">
+            Available: <strong>$0</strong>
+          </div>
+        </div>
+
+        <div class="tsm-layout">
+          <div class="tsm-stocks-panel">
+            <div class="tsm-section-title">
+              Dividend stocks
             </div>
+            <div class="tsm-list"></div>
+          </div>
 
-            <div class="tsm-content">
-                <div class="tsm-portfolio">
-                    <div class="tsm-portfolio-value">
-                        Total:
-                        <strong>$0</strong>
-                    </div>
-
-                    <div class="tsm-portfolio-remaining">
-                        Available:
-                        <strong>$0</strong>
-                    </div>
-                </div>
-
-                <div class="tsm-layout">
-                    <div class="tsm-stocks-panel">
-                        <div class="tsm-section-title">
-                            Dividend stocks
-                        </div>
-
-                        <div class="tsm-list"></div>
-                    </div>
-
-                    <div class="tsm-right-panel">
-                        <div class="tsm-combinations">
-                            <div class="tsm-section-title">
-                                Your combination
-                            </div>
-
-                            <div class="tsm-combination-list"></div>
-                        </div>
-                    </div>
-                </div>
+          <div class="tsm-right-panel">
+            <div class="tsm-combinations">
+              <div class="tsm-section-title">
+                Your combination
+              </div>
+              <div class="tsm-combination-list"></div>
             </div>
-        `;let t=document.querySelector(`[class*="stockMarket___"], [data-testid*="stock-market" i]`)||document.querySelector(r)?.parentElement;if(!t?.parentElement)return!1;a=e,t.parentElement.insertBefore(a,t),S();let n=a.querySelector(`.tsm-toggle`);return n.addEventListener(`click`,()=>{let e=a.classList.toggle(`is-collapsed`);n.textContent=e?`▼`:`▲`,n.setAttribute(`aria-expanded`,String(!e)),n.setAttribute(`aria-label`,e?`Expand stock manager`:`Collapse stock manager`)}),!0}function v(e){let t=a.querySelector(`.tsm-portfolio-value strong`),n=a.querySelector(`.tsm-portfolio-remaining strong`),r=e-d();t.textContent=`$${Math.round(e).toLocaleString()}`,n.textContent=`$${Math.round(r).toLocaleString()}`,a.querySelector(`.tsm-portfolio`).classList.toggle(`tsm-budget-negative`,r<0)}function y(){let e=a.querySelector(`.tsm-combination-list`);if(e.innerHTML=``,!o.length){e.innerHTML=`
-                <div class="tsm-empty">
-                    Select an affordable stock to build your combination.
-                </div>
-            `;return}let t=d();o.forEach(t=>{let n=document.createElement(`button`);n.type=`button`,n.className=`tsm-selected-stock`,n.innerHTML=`
-                <span class="tsm-selected-main">
-                    <span class="tsm-selected-acronym">
-                        ${t.acronym}
-                    </span>
-
-                    <span class="tsm-selected-info">
-                        <span class="tsm-selected-company">
-                            ${t.name}
-                        </span>
-
-                        <span class="tsm-selected-benefit">
-                            ${t.benefit}
-                        </span>
-
-                        <span class="tsm-selected-cycle">
-                            Every ${t.payoutCycle} days
-                        </span>
-                    </span>
-                </span>
-
-                <span class="tsm-selected-details">
-                    <span class="tsm-selected-shares">
-                        ${t.benefitShares.toLocaleString()} shares
-                    </span>
-
-                    <span class="tsm-selected-cost">
-                        $${Math.round(t.dividendCost).toLocaleString()}
-                    </span>
-                </span>
-            `,i&&(n.title=`Click to remove from combination`),n.addEventListener(`click`,()=>{g(t)}),e.appendChild(n)});let n=a.querySelector(`.tsm-combination-remaining`);n&&n.remove();let r=u(l())-t,s=document.createElement(`div`);s.className=`tsm-combination-summary`,s.innerHTML=`
-            <div>
-                <span>Combination cost</span>
-                <strong>
-                    $${Math.round(t).toLocaleString()}
-                </strong>
-            </div>
-
-            <div class="tsm-combination-remaining">
-                <span>Remaining</span>
-                <strong>
-                    $${Math.round(r).toLocaleString()}
-                </strong>
-            </div>
-        `,e.appendChild(s)}function b(e,t){let n=a.querySelector(`.tsm-list`);n.innerHTML=``;let r=a.querySelector(`.tsm-header-count`);r.textContent=`${e.length} stocks`;let o=f(t);e.filter(e=>!p(e)).forEach(e=>{let t=document.createElement(`button`);t.type=`button`,t.className=`tsm-stock`;let r=m(e,o);r?t.classList.add(`tsm-affordable`):t.classList.add(`tsm-unaffordable`);let a=e.dividendCost===null?`N/A`:`$${Math.round(e.dividendCost).toLocaleString()}`,s=e.benefitShares===null?`No benefit data`:`${e.benefitShares.toLocaleString()} shares`,c=e.payoutCycle?`Every ${e.payoutCycle} days`:``;t.innerHTML=`
-                <span class="tsm-acronym">
-                    ${e.acronym}
-                </span>
-
-                <span class="tsm-name">
-                    <span class="tsm-company">
-                        ${e.name}
-                    </span>
-
-                    <span class="tsm-benefit">
-                        ${e.benefit}
-                    </span>
-
-                    <span class="tsm-cycle">
-                        ${c}
-                    </span>
-                </span>
-
-                <span class="tsm-details">
-                    <span class="tsm-shares">
-                        ${s}
-                    </span>
-
-                    <span class="tsm-price">
-                        ${a}
-                    </span>
-                </span>
-            `,r?(i&&(t.title=`Click to add to combination`),t.addEventListener(`click`,()=>{h(e)})):(t.title=`Not enough funds`,t.disabled=!0),n.appendChild(t)})}function x(){let e=l();if(!e.length||!a)return;e.sort((e,t)=>e.dividendCost===null?1:t.dividendCost===null?-1:e.dividendCost-t.dividendCost);let t=u(e);v(t),y(),b(e,t)}function S(){let e=document.createElement(`style`);e.textContent=n,document.head.appendChild(e)}function C(){if(!document.querySelectorAll(`[data-name="nameTab"]`).length){setTimeout(C,500);return}if(!a&&!_()){setTimeout(C,500);return}x(),setTimeout(C,1e3)}C()})()})();
+          </div>
+        </div>
+      </div>
+    `;let t=document.querySelector(`[class*="stockMarket___"], [data-testid*="stock-market" i]`)||document.querySelector(`[data-name="nameTab"]`)?.parentElement;return t?.parentElement?(t.parentElement.insertBefore(e,t),this.element=e,this.cacheUIElements(),s(`torn-dividend-manager-styles`,d),this.bindEvents(),!0):!1}cacheUIElements(){this.ui={stockCount:this.element.querySelector(`.tsm-header-count`),toggle:this.element.querySelector(`.tsm-toggle`),portfolio:this.element.querySelector(`.tsm-portfolio`),portfolioValue:this.element.querySelector(`.tsm-portfolio-value strong`),portfolioRemaining:this.element.querySelector(`.tsm-portfolio-remaining strong`),stockList:this.element.querySelector(`.tsm-list`),combinationList:this.element.querySelector(`.tsm-combination-list`)}}bindEvents(){this.ui.toggle.addEventListener(`click`,()=>{let e=this.element.classList.toggle(`is-collapsed`);this.ui.toggle.textContent=e?`▼`:`▲`,this.ui.toggle.setAttribute(`aria-expanded`,String(!e)),this.ui.toggle.setAttribute(`aria-label`,e?`Expand stock manager`:`Collapse stock manager`)})}createStockElement(e){let t=this.portfolio.canAfford(e),n=a(`button`,`tsm-stock ${t?`tsm-affordable`:`tsm-unaffordable`}`);n.type=`button`,n.disabled=!t,n.title=t?`Click to add to combination`:`Not enough funds`,o(n,`span`,`tsm-acronym`,e.acronym);let r=a(`span`,`tsm-name`);o(r,`span`,`tsm-company`,e.name),o(r,`span`,`tsm-benefit`,e.benefit),o(r,`span`,`tsm-cycle`,u(e.payoutCycle)),n.appendChild(r);let i=a(`span`,`tsm-details`);return o(i,`span`,`tsm-shares`,l(e.benefitShares)),o(i,`span`,`tsm-price`,c(e.dividendCost)),n.appendChild(i),t&&n.addEventListener(`click`,()=>{this.onSelectStock(e)}),n}createSelectedStockElement(e){let t=a(`button`,`tsm-selected-stock`);t.type=`button`,t.title=`Click to remove from combination`;let n=a(`span`,`tsm-selected-main`);o(n,`span`,`tsm-selected-acronym`,e.acronym);let r=a(`span`,`tsm-selected-info`);o(r,`span`,`tsm-selected-company`,e.name),o(r,`span`,`tsm-selected-benefit`,e.benefit),o(r,`span`,`tsm-selected-cycle`,u(e.payoutCycle)),n.appendChild(r),t.appendChild(n);let i=a(`span`,`tsm-selected-details`);return o(i,`span`,`tsm-selected-shares`,l(e.benefitShares)),o(i,`span`,`tsm-selected-cost`,c(e.dividendCost)),t.appendChild(i),t.addEventListener(`click`,()=>{this.onRemoveStock(e)}),t}createCombinationSummary(){let e=a(`div`,`tsm-combination-summary`),t=a(`div`);o(t,`span`,``,`Combination cost`),o(t,`strong`,``,c(this.portfolio.selectedCost)),e.appendChild(t);let n=a(`div`,`tsm-combination-remaining`);return o(n,`span`,``,`Remaining`),o(n,`strong`,``,c(this.portfolio.availableBudget)),e.appendChild(n),e}renderPortfolio(){this.ui.portfolioValue.textContent=c(this.portfolio.totalValue),this.ui.portfolioRemaining.textContent=c(this.portfolio.availableBudget),this.ui.portfolio.classList.toggle(`tsm-budget-negative`,this.portfolio.availableBudget<0)}renderStocks(){let e=document.createDocumentFragment(),t=this.portfolio.sortedStocks;this.ui.stockCount.textContent=`${t.length} stocks`,t.filter(e=>!this.portfolio.isSelected(e)).forEach(t=>{e.appendChild(this.createStockElement(t))}),this.ui.stockList.replaceChildren(e)}renderCombination(){let e=this.portfolio.selectedStocks,t=document.createDocumentFragment();e.length?(e.forEach(e=>{t.appendChild(this.createSelectedStockElement(e))}),t.appendChild(this.createCombinationSummary()),this.ui.combinationList.replaceChildren(t)):(t.appendChild(a(`div`,`tsm-empty`,`Select an affordable stock to build your combination.`)),this.ui.combinationList.replaceChildren(t))}render(){this.element&&(this.renderPortfolio(),this.renderCombination(),this.renderStocks())}};(function(){"use strict";let e=new i,t=new f({portfolio:e,onSelectStock:o,onRemoveStock:s});if(new URL(window.location.href).searchParams.get(`sid`)!==`stocks`)return;function n(){document.querySelectorAll(`[data-name="nameTab"]`).length&&t.mount()?(a(),setTimeout(n,1e3)):setTimeout(n,500)}function a(n=r.getAvailableStocks()){n.length&&(e.update(n),t.render())}function o(t){let n=r.getAvailableStocks();e.update(n),e.select(t)&&a(n)}function s(t){e.remove(t)&&a()}n()})()})();
