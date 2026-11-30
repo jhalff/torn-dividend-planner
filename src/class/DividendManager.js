@@ -1,7 +1,17 @@
-import { createElement, addTextElement, addStyles } from '../util/dom.js';
+import { addStyles } from '../util/dom.js';
 import { formatCurrency, formatShares, formatPayoutCycle } from '../util/formatter.js';
 
-import styles from '../styles/styles.css?raw';
+import managerTemplate from '../template/manager.html?raw';
+import stockTemplate from '../template/stock.html?raw';
+import selectedStockTemplate from '../template/selected-stock.html?raw';
+import combinationSummaryTemplate from '../template/combination-summary.html?raw';
+import emptyStateTemplate from '../template/empty-state.html?raw';
+
+import styles from '../style/styles.css?raw';
+
+const STOCK_MARKET_TEST_ID = '[data-testid*="stock-market" i]';
+const STOCK_MARKET_CLASS = '[class*="stockMarket___"]';
+const STOCK_NAME_SELECTOR = '[data-name="nameTab"]';
 
 export default class DividendManager {
   constructor({ portfolio, onSelectStock, onRemoveStock }) {
@@ -17,65 +27,21 @@ export default class DividendManager {
       return true;
     }
 
-    const managerElement = createElement('div');
+    const template = document.createElement('template');
+    template.innerHTML = managerTemplate;
 
-    managerElement.id = 'torn-dividend-manager';
-    managerElement.classList.add('is-collapsed');
+    const managerElement = template.content.firstElementChild.cloneNode(true);
+    const stockMarketElement = getStockMarketElement();
 
-    managerElement.innerHTML = `
-      <div class="tsm-header">
-        <div class="tsm-header-title">
-          <strong>Dividend Planner</strong>
-          <span class="tsm-header-count"></span>
-        </div>
-        <button type="button" class="tsm-toggle" aria-label="Expand stock manager" aria-expanded="false">
-          ▼
-        </button>
-      </div>
-
-      <div class="tsm-content">
-        <div class="tsm-portfolio">
-          <div class="tsm-portfolio-value">
-            Total: <strong>$0</strong>
-          </div>
-          <div class="tsm-portfolio-remaining">
-            Available: <strong>$0</strong>
-          </div>
-        </div>
-
-        <div class="tsm-layout">
-          <div class="tsm-stocks-panel">
-            <div class="tsm-section-title">
-              Dividend stocks
-            </div>
-            <div class="tsm-list"></div>
-          </div>
-
-          <div class="tsm-right-panel">
-            <div class="tsm-combinations">
-              <div class="tsm-section-title">
-                Your combination
-              </div>
-              <div class="tsm-combination-list"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-
-    const stockMarket = document.querySelector(
-      '[class*="stockMarket___"], [data-testid*="stock-market" i]'
-    ) || document.querySelector('[data-name="nameTab"]')?.parentElement;
-
-    if (!stockMarket?.parentElement) {
+    if (!stockMarketElement?.parentElement) {
       return false;
     }
 
-    stockMarket.parentElement.insertBefore(managerElement, stockMarket);
+    stockMarketElement.parentElement.insertBefore(managerElement, stockMarketElement);
     this.element = managerElement;
 
     this.cacheUIElements();
-    addStyles('torn-dividend-manager-styles', styles);
+    addStyles('torn-dividend-manager-style', styles);
     this.bindEvents();
 
     return true;
@@ -103,71 +69,24 @@ export default class DividendManager {
     });
   }
 
+
   createStockElement(stock) {
+    const template = document.createElement('template');
+    template.innerHTML = stockTemplate;
+
+    const item = template.content.firstElementChild.cloneNode(true);
     const affordable = this.portfolio.canAfford(stock);
 
-    const item = createElement(
-      'button',
-      `tsm-stock ${
-        affordable ? 'tsm-affordable' : 'tsm-unaffordable'
-      }`
-    );
-
-    item.type = 'button';
+    item.classList.add(affordable ? 'tsm-affordable' : 'tsm-unaffordable');
     item.disabled = !affordable;
-    item.title = affordable
-      ? 'Click to add to combination'
-      : 'Not enough funds';
+    item.title = affordable ? 'Click to add to combination' : 'Not enough funds';
 
-    addTextElement(
-      item,
-      'span',
-      'tsm-acronym',
-      stock.acronym
-    );
-
-    const nameContainer = createElement('span', 'tsm-name');
-
-    addTextElement(
-      nameContainer,
-      'span',
-      'tsm-company',
-      stock.name
-    );
-
-    addTextElement(
-      nameContainer,
-      'span',
-      'tsm-benefit',
-      stock.benefit
-    );
-
-    addTextElement(
-      nameContainer,
-      'span',
-      'tsm-cycle',
-      formatPayoutCycle(stock.payoutCycle)
-    );
-
-    item.appendChild(nameContainer);
-
-    const details = createElement('span', 'tsm-details');
-
-    addTextElement(
-      details,
-      'span',
-      'tsm-shares',
-      formatShares(stock.benefitShares)
-    );
-
-    addTextElement(
-      details,
-      'span',
-      'tsm-price',
-      formatCurrency(stock.dividendCost)
-    );
-
-    item.appendChild(details);
+    item.querySelector('.tsm-acronym').textContent = stock.acronym;
+    item.querySelector('.tsm-company').textContent = stock.name;
+    item.querySelector('.tsm-benefit').textContent = stock.benefit;
+    item.querySelector('.tsm-cycle').textContent = formatPayoutCycle(stock.payoutCycle);
+    item.querySelector('.tsm-shares').textContent = formatShares(stock.benefitShares);
+    item.querySelector('.tsm-price').textContent = formatCurrency(stock.dividendCost);
 
     if (affordable) {
       item.addEventListener('click', () => {
@@ -179,63 +98,18 @@ export default class DividendManager {
   }
 
   createSelectedStockElement(stock) {
-    const item = createElement('button', 'tsm-selected-stock');
+    const template = document.createElement('template');
+    template.innerHTML = selectedStockTemplate;
 
-    item.type = 'button';
+    const item = template.content.firstElementChild.cloneNode(true);
     item.title = 'Click to remove from combination';
 
-    const main = createElement('span', 'tsm-selected-main');
-
-    addTextElement(
-      main,
-      'span',
-      'tsm-selected-acronym',
-      stock.acronym
-    );
-
-    const info = createElement('span', 'tsm-selected-info');
-
-    addTextElement(
-      info,
-      'span',
-      'tsm-selected-company',
-      stock.name
-    );
-
-    addTextElement(
-      info,
-      'span',
-      'tsm-selected-benefit',
-      stock.benefit
-    );
-
-    addTextElement(
-      info,
-      'span',
-      'tsm-selected-cycle',
-      formatPayoutCycle(stock.payoutCycle)
-    );
-
-    main.appendChild(info);
-    item.appendChild(main);
-
-    const details = createElement('span', 'tsm-selected-details');
-
-    addTextElement(
-      details,
-      'span',
-      'tsm-selected-shares',
-      formatShares(stock.benefitShares)
-    );
-
-    addTextElement(
-      details,
-      'span',
-      'tsm-selected-cost',
-      formatCurrency(stock.dividendCost)
-    );
-
-    item.appendChild(details);
+    item.querySelector('.tsm-selected-acronym').textContent = stock.acronym;
+    item.querySelector('.tsm-selected-company').textContent = stock.name;
+    item.querySelector('.tsm-selected-benefit').textContent = stock.benefit;
+    item.querySelector('.tsm-selected-cycle').textContent = formatPayoutCycle(stock.payoutCycle);
+    item.querySelector('.tsm-selected-shares').textContent = formatShares(stock.benefitShares);
+    item.querySelector('.tsm-selected-cost').textContent = formatCurrency(stock.dividendCost);
 
     item.addEventListener('click', () => {
       this.onRemoveStock(stock);
@@ -244,50 +118,14 @@ export default class DividendManager {
     return item;
   }
 
+
   createCombinationSummary() {
-    const summary = createElement(
-      'div',
-      'tsm-combination-summary'
-    );
+    const template = document.createElement('template');
+    template.innerHTML = combinationSummaryTemplate;
 
-    const costRow = createElement('div');
-
-    addTextElement(
-      costRow,
-      'span',
-      '',
-      'Combination cost'
-    );
-
-    addTextElement(
-      costRow,
-      'strong',
-      '',
-      formatCurrency(this.portfolio.selectedCost)
-    );
-
-    summary.appendChild(costRow);
-
-    const remainingRow = createElement(
-      'div',
-      'tsm-combination-remaining'
-    );
-
-    addTextElement(
-      remainingRow,
-      'span',
-      '',
-      'Remaining'
-    );
-
-    addTextElement(
-      remainingRow,
-      'strong',
-      '',
-      formatCurrency(this.portfolio.availableBudget)
-    );
-
-    summary.appendChild(remainingRow);
+    const summary = template.content.firstElementChild.cloneNode(true);
+    summary.querySelector('.tsm-combination-cost').textContent = formatCurrency(this.portfolio.selectedCost);
+    summary.querySelector('.tsm-remaining-budget').textContent = formatCurrency(this.portfolio.availableBudget);
 
     return summary;
   }
@@ -322,27 +160,23 @@ export default class DividendManager {
     this.ui.stockList.replaceChildren(fragment);
   }
 
+
   renderCombination() {
     const selectedStocks = this.portfolio.selectedStocks;
     const fragment = document.createDocumentFragment();
 
     if (!selectedStocks.length) {
-      fragment.appendChild(
-        createElement(
-          'div',
-          'tsm-empty',
-          'Select an affordable stock to build your combination.'
-        )
-      );
+      const template = document.createElement('template');
+      template.innerHTML = emptyStateTemplate;
 
+      fragment.appendChild(template.content.firstElementChild.cloneNode(true));
       this.ui.combinationList.replaceChildren(fragment);
+
       return;
     }
 
     selectedStocks.forEach(stock => {
-      fragment.appendChild(
-        this.createSelectedStockElement(stock)
-      );
+      fragment.appendChild(this.createSelectedStockElement(stock));
     });
 
     fragment.appendChild(this.createCombinationSummary());
@@ -359,4 +193,16 @@ export default class DividendManager {
     this.renderCombination();
     this.renderStocks();
   }
+}
+
+function getStockMarketElement() {
+  const stockMarket =
+    document.querySelector(STOCK_MARKET_TEST_ID) ||
+    document.querySelector(STOCK_MARKET_CLASS);
+
+  if (stockMarket) {
+    return stockMarket;
+  }
+
+  return document.querySelector(STOCK_NAME_SELECTOR)?.parentElement;
 }
