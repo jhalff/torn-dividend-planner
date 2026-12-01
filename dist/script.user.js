@@ -46,25 +46,7 @@
 					Dividend stocks\r
 				</div>\r
 				<div class="tsm__stock-list"></div>\r
-			</div><div class="tsm__portfolio">\r
-			<div class="tsm__portfolio-breakdown">\r
-				<div class="tsm__portfolio-value">\r
-					Stocks: <strong>$0</strong>\r
-				</div>\r
-\r
-				<div class="tsm__portfolio-cash">\r
-					Cash: <strong>$0</strong>\r
-				</div>\r
-\r
-				<div class="tsm__portfolio-total">\r
-					Total: <strong>$0</strong>\r
-				</div>\r
 			</div>\r
-\r
-			<div class="tsm__portfolio-remaining">\r
-				Available: <strong>$0</strong>\r
-			</div>\r
-		</div>\r
 			<div class="tsm__right-panel">\r
 				<div class="tsm__combinations">\r
 					<div class="tsm__section-title">\r
