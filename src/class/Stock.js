@@ -3,7 +3,7 @@ import { DIVIDEND_DATA, STOCK_ACRONYMS } from '../data/stocks.js';
 const STOCK_SELECTOR = '[data-name="nameTab"]';
 
 export default class Stock {
-  constructor({ acronym, name,  price, ownedShares, dividend }) {
+  constructor({ acronym, name, price, ownedShares, dividend }) {
     this.acronym = acronym;
     this.name = name;
     this.price = price;
@@ -74,7 +74,6 @@ export default class Stock {
     }
 
     return new Stock({
-      element,
       acronym,
       name,
       price,

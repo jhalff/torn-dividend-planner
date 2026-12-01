@@ -52,7 +52,7 @@ import DividendManager from './class/DividendManager.js';
     portfolio.update(stocks);
 
     if (portfolio.select(stock)) {
-      updateManager(stocks);
+      manager.render();
     }
   }
 

@@ -13,6 +13,14 @@ const STOCK_MARKET_TEST_ID = '[data-testid*="stock-market" i]';
 const STOCK_MARKET_CLASS = '[class*="stockMarket___"]';
 const STOCK_NAME_SELECTOR = '[data-name="nameTab"]';
 
+const templates = {
+  manager: parseTemplate(managerTemplate),
+  stock: parseTemplate(stockTemplate),
+  selectedStock: parseTemplate(selectedStockTemplate),
+  combinationSummary: parseTemplate(combinationSummaryTemplate),
+  emptyState: parseTemplate(emptyStateTemplate),
+};
+
 export default class DividendManager {
   constructor({ portfolio, onSelectStock, onRemoveStock }) {
     this.portfolio = portfolio;
@@ -27,10 +35,7 @@ export default class DividendManager {
       return true;
     }
 
-    const template = document.createElement('template');
-    template.innerHTML = managerTemplate;
-
-    const managerElement = template.content.firstElementChild.cloneNode(true);
+    const managerElement = cloneTemplate(templates.manager);
     const stockMarketElement = getStockMarketElement();
 
     if (!stockMarketElement?.parentElement) {
@@ -71,10 +76,7 @@ export default class DividendManager {
 
 
   createStockElement(stock) {
-    const template = document.createElement('template');
-    template.innerHTML = stockTemplate;
-
-    const item = template.content.firstElementChild.cloneNode(true);
+    const item = cloneTemplate(templates.stock);
     const affordable = this.portfolio.canAfford(stock);
 
     item.classList.add(affordable ? 'tsm-affordable' : 'tsm-unaffordable');
@@ -98,10 +100,7 @@ export default class DividendManager {
   }
 
   createSelectedStockElement(stock) {
-    const template = document.createElement('template');
-    template.innerHTML = selectedStockTemplate;
-
-    const item = template.content.firstElementChild.cloneNode(true);
+    const item = cloneTemplate(templates.selectedStock);
     item.title = 'Click to remove from combination';
 
     item.querySelector('.tsm-selected-acronym').textContent = stock.acronym;
@@ -120,10 +119,7 @@ export default class DividendManager {
 
 
   createCombinationSummary() {
-    const template = document.createElement('template');
-    template.innerHTML = combinationSummaryTemplate;
-
-    const summary = template.content.firstElementChild.cloneNode(true);
+    const summary = cloneTemplate(templates.combinationSummary);
     summary.querySelector('.tsm-combination-cost').textContent = formatCurrency(this.portfolio.selectedCost);
     summary.querySelector('.tsm-remaining-budget').textContent = formatCurrency(this.portfolio.availableBudget);
 
@@ -131,18 +127,9 @@ export default class DividendManager {
   }
 
   renderPortfolio() {
-    this.ui.portfolioValue.textContent = formatCurrency(
-      this.portfolio.totalValue
-    );
-
-    this.ui.portfolioRemaining.textContent = formatCurrency(
-      this.portfolio.availableBudget
-    );
-
-    this.ui.portfolio.classList.toggle(
-      'tsm-budget-negative',
-      this.portfolio.availableBudget < 0
-    );
+    this.ui.portfolioValue.textContent = formatCurrency(this.portfolio.totalValue);
+    this.ui.portfolioRemaining.textContent = formatCurrency(this.portfolio.availableBudget);
+    this.ui.portfolio.classList.toggle('tsm-budget-negative', this.portfolio.availableBudget < 0);
   }
 
   renderStocks() {
@@ -166,10 +153,8 @@ export default class DividendManager {
     const fragment = document.createDocumentFragment();
 
     if (!selectedStocks.length) {
-      const template = document.createElement('template');
-      template.innerHTML = emptyStateTemplate;
+      fragment.appendChild(cloneTemplate(templates.emptyState));
 
-      fragment.appendChild(template.content.firstElementChild.cloneNode(true));
       this.ui.combinationList.replaceChildren(fragment);
 
       return;
@@ -205,4 +190,15 @@ function getStockMarketElement() {
   }
 
   return document.querySelector(STOCK_NAME_SELECTOR)?.parentElement;
+}
+
+function parseTemplate(html) {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+
+  return template;
+}
+
+function cloneTemplate(template) {
+  return template.content.firstElementChild.cloneNode(true);
 }
