@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 const userscriptHeader = `// ==UserScript==
 // @name         TORN Dividend Planner
 // @namespace    https://github.com/jhalff/torn-dividend-planner
-// @version      1.3.3
+// @version      1.4.0
 // @description  Build and manage TORN stock dividend combinations
 // @author       Draxeth
 // @match        https://www.torn.com/page.php*
@@ -33,14 +33,10 @@ export default defineConfig({
     plugins: [
         userscriptHeaderPlugin
     ],
-
     build: {
-        outDir: '.',
-        emptyOutDir: false,
-
+        outDir: 'dist',
         rollupOptions: {
             input: 'src/main.js',
-
             output: {
                 format: 'iife',
                 entryFileNames: 'script.user.js'

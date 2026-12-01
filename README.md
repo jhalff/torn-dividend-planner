@@ -240,7 +240,7 @@ Contains the planner's styles. The stylesheet is imported as raw text and inject
 
 ### Vite configuration
 
-#### `vite.config.js`
+#### `vite.config.mjs`
 
 Configures the userscript build.
 
