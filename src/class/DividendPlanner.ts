@@ -1,15 +1,16 @@
-
 import Stock from './Stock.ts';
 import Portfolio from './Portfolio.ts';
 import DividendManager from './DividendManager.ts';
 
 const STOCK_SELECTOR = '[data-name="nameTab"]';
+const CASH_SELECTOR = '#user-money';
 const INITIAL_RETRY_INTERVAL = 500;
 
 export default class DividendPlanner {
   portfolio: Portfolio;
   manager: DividendManager;
   stockObserver: MutationObserver | null;
+  cashObserver: MutationObserver | null;
 
   constructor() {
     this.portfolio = new Portfolio();
@@ -18,7 +19,9 @@ export default class DividendPlanner {
       onSelectStock: (stock: Stock) => this.selectStock(stock),
       onRemoveStock: (stock: Stock) => this.removeStock(stock)
     });
+
     this.stockObserver = null;
+    this.cashObserver = null;
   }
 
   initialize(): void {
@@ -35,6 +38,7 @@ export default class DividendPlanner {
 
     this.updateManager();
     this.observeStockMarket();
+    this.observeCashBalance();
   }
 
   updateManager(stocks: Stock[] = Stock.getAvailableStocks()): void {
@@ -42,13 +46,13 @@ export default class DividendPlanner {
       return;
     }
 
-    this.portfolio.update(stocks);
+    this.portfolio.update(stocks, this.getCashBalance());
     this.manager.render();
   }
 
   selectStock(stock: Stock): void {
     const stocks = Stock.getAvailableStocks();
-    this.portfolio.update(stocks);
+    this.portfolio.update(stocks, this.getCashBalance());
 
     if (this.portfolio.select(stock)) {
       this.manager.render();
@@ -77,5 +81,32 @@ export default class DividendPlanner {
       characterData: true,
       subtree: true
     });
+  }
+
+  observeCashBalance(): void {
+    if (this.cashObserver) {
+      return;
+    }
+
+    const cashElement = document.querySelector(CASH_SELECTOR);
+    if (!cashElement) {
+      return;
+    }
+
+    this.cashObserver = new MutationObserver(() => {
+      this.updateManager();
+    });
+
+    this.cashObserver.observe(cashElement, {
+      attributes: true,
+      attributeFilter: ['data-money']
+    });
+  }
+
+  getCashBalance(): number {
+    const cashElement = document.querySelector<HTMLElement>(CASH_SELECTOR);
+    const balance = Number(cashElement?.dataset.money);
+
+    return Number.isFinite(balance) ? balance : 0;
   }
 }

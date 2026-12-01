@@ -126,6 +126,29 @@
     &-remaining {
       margin-left: auto;
     }
+
+    &-breakdown {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    &-cash,
+    &-total {
+      color: var(--text-subtle);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+
+      strong {
+        color: var(--text-secondary);
+      }
+    }
+
+    &-total {
+      strong {
+        color: var(--text-white);
+      }
+    }
   }
 
   &__stock,

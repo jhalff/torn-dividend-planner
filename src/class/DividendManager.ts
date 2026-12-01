@@ -24,6 +24,8 @@ interface DividendManagerUI {
   portfolio: HTMLElement;
   portfolioValue: HTMLElement;
   portfolioRemaining: HTMLElement;
+  portfolioCash: HTMLElement;
+  portfolioTotal: HTMLElement;
   stockList: HTMLElement;
   combinationList: HTMLElement;
 }
@@ -92,6 +94,8 @@ export default class DividendManager {
       portfolio: getRequiredElement<HTMLElement>(element, '.tsm__portfolio'),
       portfolioValue: getRequiredElement<HTMLElement>(element, '.tsm__portfolio-value strong'),
       portfolioRemaining: getRequiredElement<HTMLElement>(element, '.tsm__portfolio-remaining strong'),
+      portfolioCash: getRequiredElement<HTMLElement>(element, '.tsm__portfolio-cash strong'),
+      portfolioTotal: getRequiredElement<HTMLElement>(element, '.tsm__portfolio-total strong'),
       stockList: getRequiredElement<HTMLElement>(element, '.tsm__stock-list'),
       combinationList: getRequiredElement<HTMLElement>(element, '.tsm__combination-list')
     };
@@ -165,6 +169,8 @@ export default class DividendManager {
 
   renderPortfolio(): void {
     this.ui.portfolioValue.textContent = formatCurrency(this.portfolio.totalValue);
+    this.ui.portfolioCash.textContent = formatCurrency(this.portfolio.cashBalance);
+    this.ui.portfolioTotal.textContent = formatCurrency(this.portfolio.totalBalance);
     this.ui.portfolioRemaining.textContent = formatCurrency(this.portfolio.availableBudget);
     this.ui.portfolio.classList.toggle('tsm__portfolio--budget-negative', this.portfolio.availableBudget < 0);
   }
