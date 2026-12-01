@@ -58,6 +58,7 @@ export default class DividendManager {
     this.stockMarketElement = null;
   }
 
+
   mount(): boolean {
     if (this.element) {
       return true;
@@ -65,12 +66,15 @@ export default class DividendManager {
 
     const managerElement = cloneTemplate<HTMLDivElement>(templates.manager);
     const stockMarketElement = getStockMarketElement();
-
     if (!stockMarketElement?.parentElement) {
       return false;
     }
 
-    stockMarketElement.parentElement.insertBefore(managerElement, stockMarketElement);
+    const stockMarketHeader = stockMarketElement.previousElementSibling;
+    stockMarketHeader?.matches('ul.title-black') ?
+      stockMarketHeader.parentElement?.insertBefore(managerElement, stockMarketHeader) :
+      stockMarketElement.parentElement.insertBefore(managerElement, stockMarketElement);
+
 
     this.element = managerElement;
     this.stockMarketElement = stockMarketElement;
@@ -82,6 +86,7 @@ export default class DividendManager {
     return true;
   }
 
+
   cacheUIElements(): void {
     const element = this.element;
     if (!element) {
@@ -92,10 +97,10 @@ export default class DividendManager {
       stockCount: getRequiredElement<HTMLElement>(element, '.tsm__header-count'),
       toggle: getRequiredElement<HTMLButtonElement>(element, '.tsm__toggle'),
       portfolio: getRequiredElement<HTMLElement>(element, '.tsm__portfolio'),
-      portfolioValue: getRequiredElement<HTMLElement>(element, '.tsm__portfolio-value strong'),
-      portfolioRemaining: getRequiredElement<HTMLElement>(element, '.tsm__portfolio-remaining strong'),
-      portfolioCash: getRequiredElement<HTMLElement>(element, '.tsm__portfolio-cash strong'),
-      portfolioTotal: getRequiredElement<HTMLElement>(element, '.tsm__portfolio-total strong'),
+      portfolioValue: getRequiredElement<HTMLElement>(element, '.tsm__portfolio-value-amount'),
+      portfolioRemaining: getRequiredElement<HTMLElement>(element, '.tsm__portfolio-remaining-amount'),
+      portfolioCash: getRequiredElement<HTMLElement>(element, '.tsm__portfolio-cash-amount'),
+      portfolioTotal: getRequiredElement<HTMLElement>(element, '.tsm__portfolio-total-amount'),
       stockList: getRequiredElement<HTMLElement>(element, '.tsm__stock-list'),
       combinationList: getRequiredElement<HTMLElement>(element, '.tsm__combination-list')
     };
