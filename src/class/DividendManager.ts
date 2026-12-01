@@ -87,13 +87,13 @@ export default class DividendManager {
     }
 
     this.ui = {
-      stockCount: getRequiredElement<HTMLElement>(element, '.tsm-header-count'),
-      toggle: getRequiredElement<HTMLButtonElement>(element, '.tsm-toggle'),
-      portfolio: getRequiredElement<HTMLElement>(element, '.tsm-portfolio'),
-      portfolioValue: getRequiredElement<HTMLElement>(element, '.tsm-portfolio-value strong'),
-      portfolioRemaining: getRequiredElement<HTMLElement>(element, '.tsm-portfolio-remaining strong'),
-      stockList: getRequiredElement<HTMLElement>(element, '.tsm-list'),
-      combinationList: getRequiredElement<HTMLElement>(element, '.tsm-combination-list')
+      stockCount: getRequiredElement<HTMLElement>(element, '.tsm__header-count'),
+      toggle: getRequiredElement<HTMLButtonElement>(element, '.tsm__toggle'),
+      portfolio: getRequiredElement<HTMLElement>(element, '.tsm__portfolio'),
+      portfolioValue: getRequiredElement<HTMLElement>(element, '.tsm__portfolio-value strong'),
+      portfolioRemaining: getRequiredElement<HTMLElement>(element, '.tsm__portfolio-remaining strong'),
+      stockList: getRequiredElement<HTMLElement>(element, '.tsm__stock-list'),
+      combinationList: getRequiredElement<HTMLElement>(element, '.tsm__combination-list')
     };
   }
 
@@ -104,7 +104,7 @@ export default class DividendManager {
     }
 
     this.ui.toggle.addEventListener('click', () => {
-      const isCollapsed = element.classList.toggle('is-collapsed');
+      const isCollapsed = element.classList.toggle('tsm--collapsed');
 
       this.ui.toggle.textContent = isCollapsed ? '▼' : '▲';
       this.ui.toggle.setAttribute('aria-expanded', String(!isCollapsed));
@@ -116,16 +116,16 @@ export default class DividendManager {
     const item = cloneTemplate<HTMLButtonElement>(templates.stock);
     const affordable = this.portfolio.canAfford(stock);
 
-    item.classList.add(affordable ? 'tsm-affordable' : 'tsm-unaffordable');
+    item.classList.add(affordable ? 'tsm__stock--affordable' : 'tsm__stock--unaffordable');
     item.disabled = !affordable;
     item.title = affordable ? 'Click to add to combination' : 'Not enough funds';
 
-    getRequiredElement<HTMLElement>(item, '.tsm-acronym').textContent = stock.acronym;
-    getRequiredElement<HTMLElement>(item, '.tsm-company').textContent = stock.name;
-    getRequiredElement<HTMLElement>(item, '.tsm-benefit').textContent = stock.benefit;
-    getRequiredElement<HTMLElement>(item, '.tsm-cycle').textContent = formatPayoutCycle(stock.payoutCycle);
-    getRequiredElement<HTMLElement>(item, '.tsm-shares').textContent = formatShares(stock.benefitShares);
-    getRequiredElement<HTMLElement>(item, '.tsm-price').textContent = formatCurrency(stock.dividendCost);
+    getRequiredElement<HTMLElement>(item, '.tsm__stock-acronym').textContent = stock.acronym;
+    getRequiredElement<HTMLElement>(item, '.tsm__stock-company').textContent = stock.name;
+    getRequiredElement<HTMLElement>(item, '.tsm__stock-benefit').textContent = stock.benefit;
+    getRequiredElement<HTMLElement>(item, '.tsm__stock-cycle').textContent = formatPayoutCycle(stock.payoutCycle);
+    getRequiredElement<HTMLElement>(item, '.tsm__stock-shares').textContent = formatShares(stock.benefitShares);
+    getRequiredElement<HTMLElement>(item, '.tsm__stock-price').textContent = formatCurrency(stock.dividendCost);
 
     if (affordable) {
       item.addEventListener('click', () => {
@@ -140,12 +140,12 @@ export default class DividendManager {
     const item = cloneTemplate<HTMLButtonElement>(templates.selectedStock);
     item.title = 'Click to remove from combination';
 
-    getRequiredElement<HTMLElement>(item, '.tsm-selected-acronym').textContent = stock.acronym;
-    getRequiredElement<HTMLElement>(item, '.tsm-selected-company').textContent = stock.name;
-    getRequiredElement<HTMLElement>(item, '.tsm-selected-benefit').textContent = stock.benefit;
-    getRequiredElement<HTMLElement>(item, '.tsm-selected-cycle').textContent = formatPayoutCycle(stock.payoutCycle);
-    getRequiredElement<HTMLElement>(item, '.tsm-selected-shares').textContent = formatShares(stock.benefitShares);
-    getRequiredElement<HTMLElement>(item, '.tsm-selected-cost').textContent = formatCurrency(stock.dividendCost);
+    getRequiredElement<HTMLElement>(item, '.tsm__selected-acronym').textContent = stock.acronym;
+    getRequiredElement<HTMLElement>(item, '.tsm__selected-company').textContent = stock.name;
+    getRequiredElement<HTMLElement>(item, '.tsm__selected-benefit').textContent = stock.benefit;
+    getRequiredElement<HTMLElement>(item, '.tsm__selected-cycle').textContent = formatPayoutCycle(stock.payoutCycle);
+    getRequiredElement<HTMLElement>(item, '.tsm__selected-shares').textContent = formatShares(stock.benefitShares);
+    getRequiredElement<HTMLElement>(item, '.tsm__selected-cost').textContent = formatCurrency(stock.dividendCost);
 
     item.addEventListener('click', () => {
       this.onRemoveStock(stock);
@@ -157,8 +157,8 @@ export default class DividendManager {
   createCombinationSummary(): HTMLDivElement {
     const summary = cloneTemplate<HTMLDivElement>(templates.combinationSummary);
 
-    getRequiredElement<HTMLElement>(summary, '.tsm-combination-cost').textContent = formatCurrency(this.portfolio.selectedCost);
-    getRequiredElement<HTMLElement>(summary, '.tsm-remaining-budget').textContent = formatCurrency(this.portfolio.availableBudget);
+    getRequiredElement<HTMLElement>(summary, '.tsm__combination-cost').textContent = formatCurrency(this.portfolio.selectedCost);
+    getRequiredElement<HTMLElement>(summary, '.tsm__remaining-budget').textContent = formatCurrency(this.portfolio.availableBudget);
 
     return summary;
   }
@@ -166,7 +166,7 @@ export default class DividendManager {
   renderPortfolio(): void {
     this.ui.portfolioValue.textContent = formatCurrency(this.portfolio.totalValue);
     this.ui.portfolioRemaining.textContent = formatCurrency(this.portfolio.availableBudget);
-    this.ui.portfolio.classList.toggle('tsm-budget-negative', this.portfolio.availableBudget < 0);
+    this.ui.portfolio.classList.toggle('tsm__portfolio--budget-negative', this.portfolio.availableBudget < 0);
   }
 
   renderStocks(): void {
