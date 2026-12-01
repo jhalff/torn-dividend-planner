@@ -1,24 +1,28 @@
-import Stock from './Stock.js';
-import Portfolio from './Portfolio.js';
-import DividendManager from './DividendManager.js';
+
+import Stock from './Stock.ts';
+import Portfolio from './Portfolio.ts';
+import DividendManager from './DividendManager.ts';
 
 const STOCK_SELECTOR = '[data-name="nameTab"]';
 const INITIAL_RETRY_INTERVAL = 500;
 
 export default class DividendPlanner {
+  portfolio: Portfolio;
+  manager: DividendManager;
+  stockObserver: MutationObserver | null;
+
   constructor() {
     this.portfolio = new Portfolio();
     this.manager = new DividendManager({
       portfolio: this.portfolio,
-      onSelectStock: stock => this.selectStock(stock),
-      onRemoveStock: stock => this.removeStock(stock)
+      onSelectStock: (stock: Stock) => this.selectStock(stock),
+      onRemoveStock: (stock: Stock) => this.removeStock(stock)
     });
     this.stockObserver = null;
-  }r
+  }
 
-  initialize() {
+  initialize(): void {
     const stockNames = document.querySelectorAll(STOCK_SELECTOR);
-
     if (!stockNames.length) {
       setTimeout(() => this.initialize(), INITIAL_RETRY_INTERVAL);
       return;
@@ -33,7 +37,7 @@ export default class DividendPlanner {
     this.observeStockMarket();
   }
 
-  updateManager(stocks = Stock.getAvailableStocks()) {
+  updateManager(stocks: Stock[] = Stock.getAvailableStocks()): void {
     if (!stocks.length) {
       return;
     }
@@ -42,9 +46,8 @@ export default class DividendPlanner {
     this.manager.render();
   }
 
-  selectStock(stock) {
+  selectStock(stock: Stock): void {
     const stocks = Stock.getAvailableStocks();
-
     this.portfolio.update(stocks);
 
     if (this.portfolio.select(stock)) {
@@ -52,13 +55,13 @@ export default class DividendPlanner {
     }
   }
 
-  removeStock(stock) {
+  removeStock(stock: Stock): void {
     if (this.portfolio.remove(stock)) {
       this.updateManager();
     }
   }
 
-  observeStockMarket() {
+  observeStockMarket(): void {
     if (this.stockObserver || !this.manager.stockMarketElement) {
       return;
     }

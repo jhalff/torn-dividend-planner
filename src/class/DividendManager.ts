@@ -1,0 +1,246 @@
+import type Stock from './Stock.ts';
+import type Portfolio from './Portfolio.ts';
+
+import { addStyles } from '../util/dom.ts';
+import { formatCurrency, formatShares, formatPayoutCycle } from '../util/formatter.ts';
+
+import managerTemplate from '../template/manager.html?raw';
+import stockTemplate from '../template/stock.html?raw';
+import selectedStockTemplate from '../template/selected-stock.html?raw';
+import combinationSummaryTemplate from '../template/combination-summary.html?raw';
+import emptyStateTemplate from '../template/empty-state.html?raw';
+
+import styles from '../style/styles.css?raw';
+
+interface DividendManagerOptions {
+  portfolio: Portfolio;
+  onSelectStock: (stock: Stock) => void;
+  onRemoveStock: (stock: Stock) => void;
+}
+
+interface DividendManagerUI {
+  stockCount: HTMLElement;
+  toggle: HTMLButtonElement;
+  portfolio: HTMLElement;
+  portfolioValue: HTMLElement;
+  portfolioRemaining: HTMLElement;
+  stockList: HTMLElement;
+  combinationList: HTMLElement;
+}
+
+const STOCK_MARKET_TEST_ID = '[data-testid*="stock-market" i]';
+const STOCK_MARKET_CLASS = '[class*="stockMarket___"]';
+const STOCK_NAME_SELECTOR = '[data-name="nameTab"]';
+
+const templates = {
+  manager: parseTemplate(managerTemplate),
+  stock: parseTemplate(stockTemplate),
+  selectedStock: parseTemplate(selectedStockTemplate),
+  combinationSummary: parseTemplate(combinationSummaryTemplate),
+  emptyState: parseTemplate(emptyStateTemplate)
+};
+
+export default class DividendManager {
+  portfolio: Portfolio;
+  onSelectStock: (stock: Stock) => void;
+  onRemoveStock: (stock: Stock) => void;
+  element: HTMLDivElement | null;
+  stockMarketElement: Element | null;
+  ui!: DividendManagerUI;
+
+  constructor({ portfolio, onSelectStock, onRemoveStock }: DividendManagerOptions) {
+    this.portfolio = portfolio;
+    this.onSelectStock = onSelectStock;
+    this.onRemoveStock = onRemoveStock;
+    this.element = null;
+    this.stockMarketElement = null;
+  }
+
+  mount(): boolean {
+    if (this.element) {
+      return true;
+    }
+
+    const managerElement = cloneTemplate<HTMLDivElement>(templates.manager);
+    const stockMarketElement = getStockMarketElement();
+
+    if (!stockMarketElement?.parentElement) {
+      return false;
+    }
+
+    stockMarketElement.parentElement.insertBefore(managerElement, stockMarketElement);
+
+    this.element = managerElement;
+    this.stockMarketElement = stockMarketElement;
+
+    this.cacheUIElements();
+    addStyles('torn-dividend-manager-style', styles);
+    this.bindEvents();
+
+    return true;
+  }
+
+  cacheUIElements(): void {
+    const element = this.element;
+    if (!element) {
+      throw new Error('Cannot cache UI elements before mounting the manager.');
+    }
+
+    this.ui = {
+      stockCount: getRequiredElement<HTMLElement>(element, '.tsm-header-count'),
+      toggle: getRequiredElement<HTMLButtonElement>(element, '.tsm-toggle'),
+      portfolio: getRequiredElement<HTMLElement>(element, '.tsm-portfolio'),
+      portfolioValue: getRequiredElement<HTMLElement>(element, '.tsm-portfolio-value strong'),
+      portfolioRemaining: getRequiredElement<HTMLElement>(element, '.tsm-portfolio-remaining strong'),
+      stockList: getRequiredElement<HTMLElement>(element, '.tsm-list'),
+      combinationList: getRequiredElement<HTMLElement>(element, '.tsm-combination-list')
+    };
+  }
+
+  bindEvents(): void {
+    const element = this.element;
+    if (!element) {
+      return;
+    }
+
+    this.ui.toggle.addEventListener('click', () => {
+      const isCollapsed = element.classList.toggle('is-collapsed');
+
+      this.ui.toggle.textContent = isCollapsed ? '▼' : '▲';
+      this.ui.toggle.setAttribute('aria-expanded', String(!isCollapsed));
+      this.ui.toggle.setAttribute('aria-label', isCollapsed ? 'Expand stock manager' : 'Collapse stock manager');
+    });
+  }
+
+  createStockElement(stock: Stock): HTMLButtonElement {
+    const item = cloneTemplate<HTMLButtonElement>(templates.stock);
+    const affordable = this.portfolio.canAfford(stock);
+
+    item.classList.add(affordable ? 'tsm-affordable' : 'tsm-unaffordable');
+    item.disabled = !affordable;
+    item.title = affordable ? 'Click to add to combination' : 'Not enough funds';
+
+    getRequiredElement<HTMLElement>(item, '.tsm-acronym').textContent = stock.acronym;
+    getRequiredElement<HTMLElement>(item, '.tsm-company').textContent = stock.name;
+    getRequiredElement<HTMLElement>(item, '.tsm-benefit').textContent = stock.benefit;
+    getRequiredElement<HTMLElement>(item, '.tsm-cycle').textContent = formatPayoutCycle(stock.payoutCycle);
+    getRequiredElement<HTMLElement>(item, '.tsm-shares').textContent = formatShares(stock.benefitShares);
+    getRequiredElement<HTMLElement>(item, '.tsm-price').textContent = formatCurrency(stock.dividendCost);
+
+    if (affordable) {
+      item.addEventListener('click', () => {
+        this.onSelectStock(stock);
+      });
+    }
+
+    return item;
+  }
+
+  createSelectedStockElement(stock: Stock): HTMLButtonElement {
+    const item = cloneTemplate<HTMLButtonElement>(templates.selectedStock);
+    item.title = 'Click to remove from combination';
+
+    getRequiredElement<HTMLElement>(item, '.tsm-selected-acronym').textContent = stock.acronym;
+    getRequiredElement<HTMLElement>(item, '.tsm-selected-company').textContent = stock.name;
+    getRequiredElement<HTMLElement>(item, '.tsm-selected-benefit').textContent = stock.benefit;
+    getRequiredElement<HTMLElement>(item, '.tsm-selected-cycle').textContent = formatPayoutCycle(stock.payoutCycle);
+    getRequiredElement<HTMLElement>(item, '.tsm-selected-shares').textContent = formatShares(stock.benefitShares);
+    getRequiredElement<HTMLElement>(item, '.tsm-selected-cost').textContent = formatCurrency(stock.dividendCost);
+
+    item.addEventListener('click', () => {
+      this.onRemoveStock(stock);
+    });
+
+    return item;
+  }
+
+  createCombinationSummary(): HTMLDivElement {
+    const summary = cloneTemplate<HTMLDivElement>(templates.combinationSummary);
+
+    getRequiredElement<HTMLElement>(summary, '.tsm-combination-cost').textContent = formatCurrency(this.portfolio.selectedCost);
+    getRequiredElement<HTMLElement>(summary, '.tsm-remaining-budget').textContent = formatCurrency(this.portfolio.availableBudget);
+
+    return summary;
+  }
+
+  renderPortfolio(): void {
+    this.ui.portfolioValue.textContent = formatCurrency(this.portfolio.totalValue);
+    this.ui.portfolioRemaining.textContent = formatCurrency(this.portfolio.availableBudget);
+    this.ui.portfolio.classList.toggle('tsm-budget-negative', this.portfolio.availableBudget < 0);
+  }
+
+  renderStocks(): void {
+    const fragment = document.createDocumentFragment();
+    const stocks = this.portfolio.sortedStocks;
+
+    this.ui.stockCount.textContent = `${stocks.length} stocks`;
+
+    stocks
+      .filter(stock => !this.portfolio.isSelected(stock))
+      .forEach(stock => {
+        fragment.appendChild(this.createStockElement(stock));
+      });
+
+    this.ui.stockList.replaceChildren(fragment);
+  }
+
+  renderCombination(): void {
+    const selectedStocks = this.portfolio.selectedStocks;
+    const fragment = document.createDocumentFragment();
+
+    if (!selectedStocks.length) {
+      fragment.appendChild(cloneTemplate<HTMLDivElement>(templates.emptyState));
+
+      this.ui.combinationList.replaceChildren(fragment);
+
+      return;
+    }
+
+    selectedStocks.forEach(stock => {
+      fragment.appendChild(this.createSelectedStockElement(stock));
+    });
+
+    fragment.appendChild(this.createCombinationSummary());
+
+    this.ui.combinationList.replaceChildren(fragment);
+  }
+
+  render(): void {
+    if (!this.element) {
+      return;
+    }
+
+    this.renderPortfolio();
+    this.renderCombination();
+    this.renderStocks();
+  }
+}
+
+function getStockMarketElement(): Element | null {
+  const stockMarket = document.querySelector(STOCK_MARKET_TEST_ID) || document.querySelector(STOCK_MARKET_CLASS);
+  if (stockMarket) {
+    return stockMarket;
+  }
+
+  return document.querySelector(STOCK_NAME_SELECTOR)?.parentElement ?? null;
+}
+
+function getRequiredElement<T extends Element>(root: ParentNode, selector: string): T {
+  const element = root.querySelector<T>(selector);
+  if (!element) {
+    throw new Error(`Required element not found: ${selector}`);
+  }
+
+  return element;
+}
+
+function parseTemplate(html: string): HTMLTemplateElement {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+
+  return template;
+}
+
+function cloneTemplate<T extends HTMLElement>(template: HTMLTemplateElement): T {
+  return template.content.firstElementChild!.cloneNode(true) as T;
+}

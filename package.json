@@ -4,7 +4,7 @@
   "description": "A Tampermonkey userscript for [TORN](https://www.torn.com/) that makes planning stock dividends faster and easier.",
   "main": "index.js",
   "scripts": {
-    "build": "vite build",
+		"build": "yarn typecheck && vite build",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],

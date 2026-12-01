@@ -107,10 +107,10 @@ Load or update that generated file in Tampermonkey to test your changes.
 ```text
 src/
 ├── class/
-│   ├── DividendManager.js
-│   ├── DividendPlanner.js
-│   ├── Portfolio.js
-│   └── Stock.js
+│   ├── DividendManager.ts
+│   ├── DividendPlanner.ts
+│   ├── Portfolio.ts
+│   └── Stock.ts
 ├── data/
 │   └── stocks.json
 ├── style/
@@ -122,15 +122,15 @@ src/
 │   ├── selected-stock.html
 │   └── stock.html
 ├── util/
-│   ├── dom.js
-│   └── formatter.js
-├── main.js
+│   ├── dom.ts
+│   └── formatter.ts
+├── main.ts
 └── vite-env.d.ts
 ```
 
 ### Entry point
 
-#### `src/main.js`
+#### `src/main.ts`
 
 The userscript entry point.
 
@@ -140,7 +140,7 @@ The userscript entry point.
 
 ### Classes
 
-#### `src/class/DividendPlanner.js`
+#### `src/class/DividendPlanner.ts`
 
 Coordinates the application.
 
@@ -152,7 +152,7 @@ Coordinates the application.
 
 This class is the application coordinator. It connects the data model to the UI without owning the detailed rendering or portfolio calculations.
 
-#### `src/class/DividendManager.js`
+#### `src/class/DividendManager.ts`
 
 Owns the planner's user interface.
 
@@ -165,7 +165,7 @@ Owns the planner's user interface.
 
 It receives a `Portfolio` instance and does not independently manage portfolio state.
 
-#### `src/class/Portfolio.js`
+#### `src/class/Portfolio.ts`
 
 Owns the selected-stock state and portfolio calculations.
 
@@ -178,7 +178,7 @@ Owns the selected-stock state and portfolio calculations.
 
 It has no DOM or UI responsibilities.
 
-#### `src/class/Stock.js`
+#### `src/class/Stock.ts`
 
 Reads and represents stock information from the TORN page.
 
@@ -211,18 +211,18 @@ The templates contain the markup used by `DividendManager`. Dynamic values are p
 - `combination-summary.html` — the selected combination's total cost and remaining budget.
 - `empty-state.html` — the message shown when no stocks have been selected.
 
-Keep the existing CSS class names in these templates in sync with `style/styles.css` and the selectors used by `DividendManager.js`.
+Keep the existing CSS class names in these templates in sync with `style/styles.css` and the selectors used by `DividendManager.ts`.
 
 ### Utilities
 
-#### `src/util/dom.js`
+#### `src/util/dom.ts`
 
 Contains the shared DOM utility for injecting the planner's stylesheet.
 
 - `addStyles(id, styles)` adds a style element to the document head.
 - It checks whether an element with the supplied ID already exists to avoid injecting the same stylesheet more than once.
 
-#### `src/util/formatter.js`
+#### `src/util/formatter.ts`
 
 Contains formatting helpers used by the UI.
 
@@ -244,7 +244,7 @@ Contains the planner's styles. The stylesheet is imported as raw text and inject
 
 Configures the userscript build.
 
-- Uses `src/main.js` as the build entry point.
+- Uses `src/main.ts` as the build entry point.
 - Bundles the application as an IIFE.
 - Writes the generated userscript to `script.user.js`.
 - Adds the Tampermonkey userscript metadata header during the build.
@@ -257,7 +257,7 @@ Loads Vite's client type declarations so the editor understands Vite-specific im
 
 A few conventions help keep the project maintainable:
 
-- Keep `main.js` limited to entry-point responsibilities.
+- Keep `main.ts` limited to entry-point responsibilities.
 - Put application coordination and lifecycle logic in `DividendPlanner`.
 - Keep DOM creation, event handling and rendering in `DividendManager`.
 - Keep portfolio state and calculations in `Portfolio`.
