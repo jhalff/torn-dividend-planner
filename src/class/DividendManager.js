@@ -27,6 +27,7 @@ export default class DividendManager {
     this.onSelectStock = onSelectStock;
     this.onRemoveStock = onRemoveStock;
     this.element = null;
+    this.stockMarketElement = null;
     this.ui = null;
   }
 
@@ -44,6 +45,7 @@ export default class DividendManager {
 
     stockMarketElement.parentElement.insertBefore(managerElement, stockMarketElement);
     this.element = managerElement;
+    this.stockMarketElement = stockMarketElement;
 
     this.cacheUIElements();
     addStyles('torn-dividend-manager-style', styles);
