@@ -10,7 +10,7 @@ import selectedStockTemplate from '../template/selected-stock.html?raw';
 import combinationSummaryTemplate from '../template/combination-summary.html?raw';
 import emptyStateTemplate from '../template/empty-state.html?raw';
 
-import styles from '../style/styles.css?raw';
+import styles from '../style/styles.scss?inline';
 
 interface DividendManagerOptions {
   portfolio: Portfolio;
