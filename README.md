@@ -112,7 +112,7 @@ src/
 │   ├── Portfolio.js
 │   └── Stock.js
 ├── data/
-│   └── stocks.js
+│   └── stocks.json
 ├── style/
 │   └── styles.css
 ├── template/
@@ -184,7 +184,7 @@ Reads and represents stock information from the TORN page.
 
 - Finds stock elements using TORN's page markup.
 - Extracts each stock's name, acronym, price and owned share count.
-- Matches the stock acronym to the dividend information in `data/stocks.js`.
+- Matches the stock acronym to the dividend information in `data/stocks.json`.
 - Exposes calculated values such as owned value and dividend cost.
 - Parses formatted numeric values from the page.
 
@@ -192,7 +192,7 @@ It is responsible for translating TORN's DOM data into stock objects used by the
 
 ### Data
 
-#### `src/data/stocks.js`
+#### `src/data/stocks.json`
 
 Contains the static dividend reference data.
 
@@ -262,7 +262,7 @@ A few conventions help keep the project maintainable:
 - Keep DOM creation, event handling and rendering in `DividendManager`.
 - Keep portfolio state and calculations in `Portfolio`.
 - Keep TORN DOM parsing in `Stock`.
-- Keep static dividend reference information in `data/stocks.js`.
+- Keep static dividend reference information in `data/stocks.json`.
 - Put markup in the HTML templates rather than building large HTML strings in JavaScript.
 - Use `textContent` when inserting dynamic stock values into the UI.
 - Keep shared formatting and DOM helpers small and focused.
@@ -277,7 +277,7 @@ If TORN changes that structure, stock extraction, manager placement or mutation 
 
 ### Dividend reference data
 
-Dividend share requirements and payout information are maintained in `src/data/stocks.js`. If TORN changes a dividend's requirements, update the corresponding entry.
+Dividend share requirements and payout information are maintained in `src/data/stocks.json`. If TORN changes a dividend's requirements, update the corresponding entry.
 
 ### No purchases are made
 

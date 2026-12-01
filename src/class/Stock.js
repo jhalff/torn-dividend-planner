@@ -1,4 +1,8 @@
-import { DIVIDEND_DATA, STOCK_ACRONYMS } from '../data/stocks.js';
+import dividendData from '../data/dividends.json';
+import stockAcronyms from '../data/acronyms.json';
+
+const DIVIDEND_DATA = dividendData;
+const STOCK_ACRONYMS = stockAcronyms;
 
 const STOCK_SELECTOR = '[data-name="nameTab"]';
 
