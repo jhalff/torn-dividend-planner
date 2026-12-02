@@ -127,7 +127,6 @@ export default class DividendManager {
 
     item.classList.add(affordable ? 'tsm__stock--affordable' : 'tsm__stock--unaffordable');
     item.disabled = !affordable;
-    item.title = affordable ? 'Click to add to combination' : 'Not enough funds';
 
     getRequiredElement<HTMLElement>(item, '.tsm__stock-acronym').textContent = stock.acronym;
     getRequiredElement<HTMLElement>(item, '.tsm__stock-company').textContent = stock.name;
@@ -147,7 +146,6 @@ export default class DividendManager {
 
   createSelectedStockElement(stock: Stock): HTMLButtonElement {
     const item = cloneTemplate<HTMLButtonElement>(templates.selectedStock);
-    item.title = 'Click to remove from combination';
 
     getRequiredElement<HTMLElement>(item, '.tsm__selected-acronym').textContent = stock.acronym;
     getRequiredElement<HTMLElement>(item, '.tsm__selected-company').textContent = stock.name;

@@ -486,10 +486,6 @@
   }
 
   @media screen and (max-width: 800px) {
-    .tsm__tooltip {
-      display: none;
-    }
-
     &__portfolio {
       align-items: flex-start;
       flex-direction: column;
