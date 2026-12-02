@@ -142,8 +142,8 @@ export default class DividendManager {
     item.classList.add(affordable ? 'tsm__stock--affordable' : 'tsm__stock--unaffordable');
     item.disabled = !affordable;
 
-    getRequiredElement<HTMLElement>(item, '.tsm__stock-acronym').textContent = stock.acronym;
-    getRequiredElement<HTMLElement>(item, '.tsm__stock-company').textContent = stock.name;
+    setStockImage(getRequiredElement<HTMLElement>(item, '.tsm__stock-image'), stock.acronym);
+    getRequiredElement<HTMLElement>(item, '.tsm__stock-company').textContent = `(${stock.acronym}) ${stock.name}`;
     getRequiredElement<HTMLElement>(item, '.tsm__stock-benefit').textContent = stock.benefit;
     getRequiredElement<HTMLElement>(item, '.tsm__stock-cycle').textContent = formatPayoutCycle(stock.payoutCycle);
     getRequiredElement<HTMLElement>(item, '.tsm__stock-shares').textContent = formatShares(stock.benefitShares);
@@ -161,7 +161,7 @@ export default class DividendManager {
   createSelectedStockElement(stock: Stock): HTMLButtonElement {
     const item = cloneTemplate<HTMLButtonElement>(templates.selectedStock);
 
-    getRequiredElement<HTMLElement>(item, '.tsm__selected-acronym').textContent = stock.acronym;
+    setStockImage(getRequiredElement<HTMLElement>(item, '.tsm__selected-image'), stock.acronym);
     getRequiredElement<HTMLElement>(item, '.tsm__selected-company').textContent = stock.name;
     getRequiredElement<HTMLElement>(item, '.tsm__selected-benefit').textContent = stock.benefit;
     getRequiredElement<HTMLElement>(item, '.tsm__selected-cycle').textContent = formatPayoutCycle(stock.payoutCycle);
@@ -246,6 +246,15 @@ function getStockMarketElement(): Element | null {
   }
 
   return document.querySelector(STOCK_NAME_SELECTOR)?.parentElement ?? null;
+}
+
+function setStockImage(element: HTMLElement, acronym: string): void {
+  const image = document.createElement('img');
+
+  image.src = `/images/v2/stock-market/dark-mode/logos/${acronym}.svg`;
+  image.alt = acronym;
+
+  element.replaceChildren(image);
 }
 
 function getRequiredElement<T extends Element>(root: ParentNode, selector: string): T {

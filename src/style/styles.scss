@@ -18,7 +18,7 @@
   --surface-hover-color: #414141;
   --surface-active-color: #292929;
 
-  --header-background: linear-gradient(180deg, #4E565E 0%, #303840 100%);
+  --header-background: linear-gradient(#555 , #333) no-repeat padding-box padding-box;
 
   --border-color: #222;
   --border-dark-color: #222222;
@@ -299,6 +299,18 @@
     cursor: pointer;
     transition: background-color 0.1s ease;
 
+    &--affordable {
+      .tsm__stock-price {
+        color: var(--affordable-text);
+      }
+    }
+
+    &--unaffordable {
+      .tsm__stock-price {
+        color: var(--danger-color-muted);
+      }
+    }
+
     &:hover:not(:disabled) {
       background: var(--stock-background-hover);
     }
@@ -315,43 +327,6 @@
     &:disabled {
       cursor: not-allowed;
     }
-
-    &--affordable {
-      .tsm__stock-acronym {
-        color: var(--affordable-text);
-
-        &::before {
-          background: rgba(85, 145, 85, 0.2);
-        }
-      }
-    }
-
-    &--unaffordable {
-      .tsm__stock-acronym {
-        color: var(--danger-color-muted);
-
-        &::before {
-          background: rgba(190, 85, 85, 0.2);
-        }
-      }
-
-      .tsm__stock-price {
-        color: var(--danger-color);
-      }
-    }
-
-    .tsm__stock-acronym {
-      position: relative;
-      isolation: isolate;
-
-      &::before {
-        position: absolute;
-        z-index: -1;
-        inset: 14px 8px;
-        border-radius: 4px;
-        content: "";
-      }
-    }
   }
 
   &__selected-stock {
@@ -364,22 +339,29 @@
     }
   }
 
-  &__stock-acronym,
-  &__selected-acronym {
+  &__stock-image,
+  &__selected-image {
+    position: relative;
     display: flex;
-    flex: 0 0 48px;
+    flex: 0 0 60px;
     align-items: center;
     justify-content: center;
-    padding: 0 8px;
-    color: var(--text-primary);
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 14px;
-    overflow-wrap: anywhere;
+    width: 60px;
+    height: 60px;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+    }
   }
 
   &__stock-name,
   &__selected-info {
+    @include divider-vertical;
+    position: relative;
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
@@ -546,12 +528,6 @@
   }
 
   @media screen and (max-width: 420px) {
-    &__stock-acronym,
-    &__selected-acronym {
-      flex-basis: 38px;
-      padding: 0 5px;
-    }
-
     &__stock-details,
     &__selected-details {
       flex-basis: 95px;
