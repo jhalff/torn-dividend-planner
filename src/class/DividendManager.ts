@@ -1,5 +1,6 @@
 import type Stock from './Stock.ts';
 import type Portfolio from './Portfolio.ts';
+import appState from './AppState.ts';
 
 import { addStyles } from '../util/dom.ts';
 import { formatCurrency, formatShares, formatPayoutCycle } from '../util/formatter.ts';
@@ -46,6 +47,7 @@ export default class DividendManager {
   portfolio: Portfolio;
   onSelectStock: (stock: Stock) => void;
   onRemoveStock: (stock: Stock) => void;
+  unsubscribeFromAppState: (() => void) | null;
   element: HTMLDivElement | null;
   stockMarketElement: Element | null;
   ui!: DividendManagerUI;
@@ -54,10 +56,10 @@ export default class DividendManager {
     this.portfolio = portfolio;
     this.onSelectStock = onSelectStock;
     this.onRemoveStock = onRemoveStock;
+    this.unsubscribeFromAppState = null;
     this.element = null;
     this.stockMarketElement = null;
   }
-
 
   mount(): boolean {
     if (this.element) {
@@ -82,10 +84,10 @@ export default class DividendManager {
     this.cacheUIElements();
     addStyles('torn-dividend-manager-style', styles);
     this.bindEvents();
+    this.observeAppState();
 
     return true;
   }
-
 
   cacheUIElements(): void {
     const element = this.element;
@@ -119,6 +121,18 @@ export default class DividendManager {
       this.ui.toggle.setAttribute('aria-expanded', String(!isCollapsed));
       this.ui.toggle.setAttribute('aria-label', isCollapsed ? 'Expand stock manager' : 'Collapse stock manager');
     });
+  }
+
+  observeAppState(): void {
+    this.unsubscribeFromAppState?.();
+
+    const updateState = (): void => {
+      this.element?.classList.toggle('is-flying', appState.isFlying);
+    };
+
+    this.unsubscribeFromAppState = appState.subscribe(updateState);
+
+    updateState();
   }
 
   createStockElement(stock: Stock): HTMLButtonElement {

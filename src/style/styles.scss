@@ -7,10 +7,10 @@
   --primary-color-selected: rgba(116, 184, 116, 0.20);
   --primary-color-selected-hover: rgba(116, 184, 116, 0.28);
 
-  --danger-color: #d47c7c;
+  --danger-color: #ff6b6b;
   --danger-color-soft: rgba(190, 85, 85, 0.08);
   --danger-color-muted: #c47b7b;
-  --danger-background: #382727;
+  --danger-background: rgb(56 39 39 / 0.5);
 
   --background-color: #333333;
   --surface-color: #3b3b3b;
@@ -18,9 +18,7 @@
   --surface-hover-color: #414141;
   --surface-active-color: #292929;
 
-  --header-background-start: #4e565e;
-  --header-background-middle: #3b444d;
-  --header-background-end: #303940;
+  --header-background: linear-gradient(180deg, #4E565E 0%, #303840 100%);
 
   --border-color: #222;
   --border-dark-color: #222222;
@@ -47,6 +45,14 @@
   --affordable-text: #91c791;
 
   --unaffordable-background: rgba(130, 65, 65, 0.08);
+
+  @media screen and (max-width: 800px) {
+    --max-height: 236px;
+  }
+}
+
+#torn-dividend-manager.is-flying {
+  --header-background: linear-gradient(180deg, #4e565e 0%, #3b444d 48%, #303940 100%);
 }
 
 @mixin border-effect {
@@ -55,7 +61,7 @@
   box-shadow: var(--box-shadow);
 }
 
-@mixin divider {
+@mixin divider-horizontal {
   &:before {
     position: absolute;
     left: 0;
@@ -68,6 +74,18 @@
     border-top-color: var(--border-color);
     border-bottom: 1px solid;
     border-bottom-color: var(--border-light-color);
+  }
+}
+
+@mixin divider-vertical {
+  &:after {
+    content: "";
+    background: linear-gradient(transparent, rgba(0, 0, 0, .5) 50%, transparent);
+    width: 1px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1px;
   }
 }
 
@@ -93,18 +111,14 @@
   }
 
   &__header {
+    @include divider-horizontal;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
     min-height: 34px;
     padding: 0 10px;
-    background: linear-gradient(
-            180deg,
-            var(--header-background-start) 0%,
-            var(--header-background-middle) 48%,
-            var(--header-background-end) 100%
-    );
+    background: var(--header-background);
     color: var(--text-white);
     font-size: 14px;
     line-height: 16px;
@@ -171,7 +185,8 @@
   }
 
   &__portfolio {
-    @include border-effect;
+    @include divider-horizontal;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -181,6 +196,7 @@
     background: var(--background-color);
     font-size: 11px;
     line-height: 14px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
 
     &--budget-negative {
       background: var(--danger-background);
@@ -221,25 +237,17 @@
   }
 
   &__section-title {
-    @include divider;
+    @include divider-horizontal;
+    @include divider-vertical;
     min-height: 30px;
     padding: 7px 10px;
-    background: linear-gradient(180deg, var(--header-background-start) 0%, var(--header-background-middle) 48%, var(--header-background-end) 100%);
+    background: var(--header-background);
     color: var(--text-white);
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
     position: relative;
-
-    &:after {
-      content: "";
-      background: linear-gradient(transparent, rgba(0, 0, 0, .5) 50%, transparent);
-      width: 1px;
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: -1px;
-    }
+    border-top: 1px solid rgba(255, 255, 255, .1);
   }
 
   &__stock-list,
@@ -278,7 +286,6 @@
     margin: 0;
     padding: 0;
     border-radius: 0;
-    background: var(--stock-background);
     color: var(--text-primary);
     font-family: inherit;
     font-size: 12px;
@@ -329,7 +336,7 @@
       }
 
       .tsm__stock-price {
-        color: var(--danger-color-muted);
+        color: var(--danger-color);
       }
     }
 

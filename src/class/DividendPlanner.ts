@@ -1,6 +1,7 @@
 import Stock from './Stock.ts';
 import Portfolio from './Portfolio.ts';
 import DividendManager from './DividendManager.ts';
+import PlayerStatusDetector from './PlayerStatusDetector.ts';
 
 const STOCK_SELECTOR = '[data-name="nameTab"]';
 const CASH_SELECTOR = '#user-money';
@@ -11,6 +12,7 @@ export default class DividendPlanner {
   manager: DividendManager;
   stockObserver: MutationObserver | null;
   cashObserver: MutationObserver | null;
+  playerStatusDetector: PlayerStatusDetector;
 
   constructor() {
     this.portfolio = new Portfolio();
@@ -19,9 +21,9 @@ export default class DividendPlanner {
       onSelectStock: (stock: Stock) => this.selectStock(stock),
       onRemoveStock: (stock: Stock) => this.removeStock(stock)
     });
-
     this.stockObserver = null;
     this.cashObserver = null;
+    this.playerStatusDetector = new PlayerStatusDetector();
   }
 
   initialize(): void {
@@ -39,6 +41,7 @@ export default class DividendPlanner {
     this.updateManager();
     this.observeStockMarket();
     this.observeCashBalance();
+    this.playerStatusDetector.initialize();
   }
 
   updateManager(stocks: Stock[] = Stock.getAvailableStocks()): void {
