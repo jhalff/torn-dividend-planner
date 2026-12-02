@@ -1,3 +1,4 @@
+import DividendManagerResizer from './DividendManagerResizer.ts';
 import type Stock from './Stock.ts';
 import type Portfolio from './Portfolio.ts';
 import appState from './AppState.ts';
@@ -47,6 +48,7 @@ export default class DividendManager {
   portfolio: Portfolio;
   onSelectStock: (stock: Stock) => void;
   onRemoveStock: (stock: Stock) => void;
+  resizer: DividendManagerResizer | null;
   unsubscribeFromAppState: (() => void) | null;
   element: HTMLDivElement | null;
   stockMarketElement: Element | null;
@@ -56,6 +58,7 @@ export default class DividendManager {
     this.portfolio = portfolio;
     this.onSelectStock = onSelectStock;
     this.onRemoveStock = onRemoveStock;
+    this.resizer = null;
     this.unsubscribeFromAppState = null;
     this.element = null;
     this.stockMarketElement = null;
@@ -82,6 +85,10 @@ export default class DividendManager {
     this.stockMarketElement = stockMarketElement;
 
     this.cacheUIElements();
+
+    this.resizer = new DividendManagerResizer({ element: managerElement, handle: '.tsm__resize-handle', property: '--max-height', minHeight: 120, maxHeight: 700 });
+    this.resizer.initialize();
+
     addStyles('torn-dividend-manager-style', styles);
     this.bindEvents();
     this.observeAppState();
