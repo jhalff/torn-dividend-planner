@@ -1,5 +1,6 @@
-
 #torn-dividend-manager {
+  --max-height: 300px;
+
   --primary-color: #8fc98f;
   --primary-color-soft: rgba(116, 184, 116, 0.08);
   --primary-color-hover: rgba(116, 184, 116, 0.16);
@@ -21,10 +22,11 @@
   --header-background-middle: #3b444d;
   --header-background-end: #303940;
 
-  --border-color: #252525;
+  --border-color: #222;
   --border-dark-color: #222222;
-  --border-light-color: #484848;
+  --border-light-color: #444;
   --border-radius: 6px;
+  --box-shadow: 1px 1px 0 rgba(255, 255, 255, .1);
 
   --scrollbar-color: #555555;
   --scrollbar-hover-color: #707070;
@@ -36,10 +38,8 @@
   --text-white: #ffffff;
   --text-header-count: #cccccc;
 
-  text-shadow: 0 0 1px var(--text-shadow);
-
   --stock-background: #333333;
-  --stock-background-hover: #414141;
+  --stock-background-hover: #242424;
 
   --affordable-background: rgba(85, 125, 85, 0.10);
   --affordable-background-alternate: rgba(85, 125, 85, 0.07);
@@ -47,6 +47,28 @@
   --affordable-text: #91c791;
 
   --unaffordable-background: rgba(130, 65, 65, 0.08);
+}
+
+@mixin border-effect {
+  border-bottom: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  box-shadow: var(--box-shadow);
+}
+
+@mixin divider {
+  &:before {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    content: '';
+    display: block;
+    height: 0;
+    width: 100%;
+    border-top: 1px solid;
+    border-top-color: var(--border-color);
+    border-bottom: 1px solid;
+    border-bottom-color: var(--border-light-color);
+  }
 }
 
 .tsm {
@@ -71,6 +93,7 @@
   }
 
   &__header {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -85,7 +108,6 @@
     color: var(--text-white);
     font-size: 14px;
     line-height: 16px;
-    text-shadow: 0 0 2px var(--text-shadow);
 
     &-title {
       display: flex;
@@ -148,19 +170,14 @@
     background: var(--background-color);
   }
 
-  &__stocks-panel {
-    border-right: 1px solid var(--border-dark-color);
-  }
-
   &__portfolio {
+    @include border-effect;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     min-height: 34px;
     padding: 7px 10px;
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
     background: var(--background-color);
     font-size: 11px;
     line-height: 14px;
@@ -204,6 +221,7 @@
   }
 
   &__section-title {
+    @include divider;
     min-height: 30px;
     padding: 7px 10px;
     background: linear-gradient(180deg, var(--header-background-start) 0%, var(--header-background-middle) 48%, var(--header-background-end) 100%);
@@ -211,16 +229,25 @@
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
-    text-shadow: 0 0 2px var(--text-shadow);
+    position: relative;
+
+    &:after {
+      content: "";
+      background: linear-gradient(transparent, rgba(0, 0, 0, .5) 50%, transparent);
+      width: 1px;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -1px;
+    }
   }
 
   &__stock-list,
   &__combination-list {
-    height: 600px;
+    height: var(--max-height);
     overflow-x: hidden;
     overflow-y: auto;
     background: var(--background-color);
-    border-top: 1px solid var(--border-dark-color);
 
     &::-webkit-scrollbar {
       width: 5px;
@@ -241,6 +268,7 @@
 
   &__stock,
   &__selected-stock {
+    @include border-effect;
     display: flex;
     align-items: stretch;
     gap: 0;
@@ -249,8 +277,6 @@
     min-height: 60px;
     margin: 0;
     padding: 0;
-    border: 0;
-    border-bottom: 1px solid var(--border-color);
     border-radius: 0;
     background: var(--stock-background);
     color: var(--text-primary);
@@ -308,19 +334,12 @@
         color: var(--danger-color-muted);
       }
     }
-
-    &--selected {
-      background: var(--primary-color-selected);
-      box-shadow: inset 3px 0 0 var(--primary-color);
-
-      &:hover {
-        background: var(--primary-color-selected-hover);
-      }
-    }
   }
 
   &__selected-stock {
     cursor: pointer;
+    position: relative;
+    z-index: 1;
 
     &:hover {
       background: var(--stock-background-hover);
@@ -423,11 +442,16 @@
   }
 
   &__combination-summary {
-    padding: 10px;
+    @include border-effect;
     background: var(--background-color);
     color: var(--text-muted);
     font-size: 11px;
     line-height: 14px;
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10px;
 
     > div {
       display: flex;
@@ -503,7 +527,7 @@
     &__stock-list,
     &__combination-list {
       height: auto;
-      max-height: 600px;
+      max-height: var(--max-height);
     }
   }
 
