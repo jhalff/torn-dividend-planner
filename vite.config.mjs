@@ -3,14 +3,14 @@ import { defineConfig } from 'vite';
 const userscriptHeader = `// ==UserScript==
 // @name         TORN Dividend Planner
 // @namespace    https://github.com/jhalff/torn-dividend-planner
-// @version      2.0.3
+// @version      2.0.4
 // @description  Build and manage TORN stock dividend combinations
 // @author       Draxeth
 // @match        https://www.torn.com/page.php*
 // @include      https://www.torn.com/page.php?sid=stocks*
 // @run-at       document-start
-// @updateURL    https://raw.githubusercontent.com/jhalff/torn-dividend-planner/main/script.user.js
-// @downloadURL  https://raw.githubusercontent.com/jhalff/torn-dividend-planner/main/script.user.js
+// @updateURL    https://raw.githubusercontent.com/jhalff/torn-dividend-planner/main/dist/script.user.js
+// @downloadURL  https://raw.githubusercontent.com/jhalff/torn-dividend-planner/main/dist/script.user.js
 // @supportURL   https://github.com/jhalff/torn-dividend-planner/issues
 // @grant        none
 // ==/UserScript==`;
