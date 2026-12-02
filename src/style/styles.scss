@@ -310,28 +310,39 @@
     }
 
     &--affordable {
-      background: var(--affordable-background);
-
-      &:nth-child(even) {
-        background: var(--affordable-background-alternate);
-      }
-
-      &:hover {
-        background: var(--affordable-background-hover);
-      }
-
       .tsm__stock-acronym {
         color: var(--affordable-text);
+
+        &::before {
+          background: rgba(85, 145, 85, 0.2);
+        }
       }
     }
 
     &--unaffordable {
-      background: var(--unaffordable-background);
-      opacity: 0.72;
+      .tsm__stock-acronym {
+        color: var(--danger-color-muted);
 
-      .tsm__stock-acronym,
+        &::before {
+          background: rgba(190, 85, 85, 0.2);
+        }
+      }
+
       .tsm__stock-price {
         color: var(--danger-color-muted);
+      }
+    }
+
+    .tsm__stock-acronym {
+      position: relative;
+      isolation: isolate;
+
+      &::before {
+        position: absolute;
+        z-index: -1;
+        inset: 14px 8px;
+        border-radius: 4px;
+        content: "";
       }
     }
   }
